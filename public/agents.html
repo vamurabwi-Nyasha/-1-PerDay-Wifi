@@ -1,0 +1,17 @@
+<!doctype html><html><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Find an Agent – $1/Day WiFi</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>#map{height:70vh} body{font-family:sans-serif}</style></head>
+<body>
+<h1 style="padding:12px 16px;margin:0;">Find an Agent</h1>
+<div id="map"></div>
+<script>
+const map=L.map('map').setView([-20.33,30.05],13);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(map);
+fetch('agents.json').then(r=>r.json()).then(list=>{
+  list.forEach(a=>L.marker([a.lat,a.lng]).addTo(map).bindPopup(`<b>${a.name}</b><br>${a.area}<br>${a.phone}`));
+});
+</script>
+</body></html>

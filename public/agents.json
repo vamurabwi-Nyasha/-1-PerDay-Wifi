@@ -1,0 +1,18 @@
+[
+  {
+    "id": "agent-001",
+    "name": "Tapiwa",
+    "phone": "+263771234567",
+    "area": "Yorks",
+    "lat": -20.3331,
+    "lng": 30.0567
+  },
+  {
+    "id": "agent-002",
+    "name": "Rudo",
+    "phone": "+263784567890",
+    "area": "Mandava Bus Station",
+    "lat": -20.3198,
+    "lng": 30.0702
+  }
+]

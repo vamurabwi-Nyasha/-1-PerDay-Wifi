@@ -1,0 +1,29 @@
+<!doctype html><html><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>$1/Day WiFi – Admin</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head><body class="bg-slate-50">
+<div class="max-w-6xl mx-auto p-6">
+  <h1 class="text-2xl font-bold">$1/Day WiFi – Admin</h1>
+  <div class="mt-4 grid md:grid-cols-3 gap-4" id="cards"></div>
+  <h2 class="mt-8 text-xl font-semibold">Recent Payments</h2>
+  <div class="overflow-auto rounded-xl border bg-white mt-2">
+    <table class="w-full text-sm" id="payments"></table>
+  </div>
+  <h2 class="mt-8 text-xl font-semibold">Recent Vouchers</h2>
+  <div class="overflow-auto rounded-xl border bg-white mt-2">
+    <table class="w-full text-sm" id="vouchers"></table>
+  </div>
+</div>
+<script>
+const API='/api/admin'; const TOKEN=prompt('Enter admin token (API_SECRET):','');
+async function get(p){ const r=await fetch(API+p,{headers:{Authorization:'Bearer '+TOKEN}}); if(!r.ok){ alert('Auth error'); return {}; } return r.json(); }
+function tbl(rows,heads){ return '<tr class=\"text-left bg-slate-50\">'+heads.map(h=>'<th class=\"px-3 py-2\">'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+heads.map(h=>'<td class=\"px-3 py-1 border-t\">'+(r[h]??r[h.toLowerCase()]??r[h.replace(/\s/g,'_')]??'')+'</td>').join('')+'</tr>').join(''); }
+(async()=>{ const s=await get('/stats'); document.getElementById('cards').innerHTML=`
+  <div class="p-4 bg-white rounded-xl border shadow"><div class="text-slate-500 text-sm">Total Sales</div><div class="text-2xl font-bold">$${(+s.totalSales||0).toFixed(2)}</div></div>
+  <div class="p-4 bg-white rounded-xl border shadow"><div class="text-slate-500 text-sm">Active Vouchers</div><div class="text-2xl font-bold">${s.activeVouchers||0}</div></div>
+  <div class="p-4 bg-white rounded-xl border shadow"><div class="text-slate-500 text-sm">Today</div><div class="text-2xl font-bold">$${(+s.todaySales||0).toFixed(2)}</div></div>`;
+  const pays=await get('/payments'); document.getElementById('payments').innerHTML=tbl(pays,['id','msisdn','plan','amount','status','created_at']);
+  const voc=await get('/vouchers'); document.getElementById('vouchers').innerHTML=tbl(voc,['code','plan','msisdn','issued_at','expires_at','status']);
+})();</script>
+</body></html>
